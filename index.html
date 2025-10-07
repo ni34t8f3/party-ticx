@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>House Party Ticket 🎟️</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #3a3a3a);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .ticket {
+      background: #222;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.2);
+      width: 280px;
+    }
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+    .invalid {
+      color: #ff4f4f;
+    }
+  </style>
+</head>
+<body>
+  <div class="ticket">
+    <h1 id="guestName">Loading...</h1>
+    <p id="ticketCode"></p>
+  </div>
+
+  <script>
+    const guests = {
+      "AAA3435F": "Reyansh",
+      "AADJG64D": "Adarsh",
+      "AABX909P": "Priya",
+      "AAZP110N": "Anu"
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const name = guests[code];
+    const guestName = document.getElementById("guestName");
+    const ticketCode = document.getElementById("ticketCode");
+
+    if (name) {
+      guestName.textContent = `Welcome, ${name}! 🎉`;
+      ticketCode.textContent = `Your Ticket Code: ${code}`;
+    } else {
+      guestName.textContent = "❌ Invalid Ticket";
+      guestName.classList.add("invalid");
+    }
+  </script>
+</body>
+</html>
